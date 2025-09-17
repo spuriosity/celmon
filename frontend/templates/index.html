@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celmon - Celery Task Monitor</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="icon">📊</span>
+                    Celmon
+                    <span class="subtitle">Celery Task Monitor</span>
+                </h1>
+                <div class="header-controls">
+                    <div class="view-toggle">
+                        <button id="single-view-btn" class="toggle-btn active">Single View</button>
+                        <button id="tree-view-btn" class="toggle-btn">Tree View</button>
+                    </div>
+                    <div class="panel-toggle">
+                        <button id="args-btn" class="panel-btn active">Args</button>
+                        <button id="kwargs-btn" class="panel-btn">Kwargs</button>
+                        <button id="traceback-btn" class="panel-btn">Traceback</button>
+                    </div>
+                    <div class="connection-status">
+                        <span id="status-indicator" class="status-indicator disconnected"></span>
+                        <span id="status-text">Connecting...</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Task Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Tasks</h2>
+                    <div class="table-stats">
+                        <span id="task-count">0 tasks</span>
+                        <span id="failed-count" class="failed-count">0 failed</span>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="tasks-table" class="tasks-table">
+                        <thead>
+                            <tr>
+                                <th>UUID</th>
+                                <th>Name</th>
+                                <th class="args-col">Args</th>
+                                <th class="kwargs-col">Kwargs</th>
+                                <th>State</th>
+                                <th>Timestamp</th>
+                                <th>Runtime</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasks-tbody">
+                            <tr class="loading-row">
+                                <td colspan="7">
+                                    <div class="loading-spinner"></div>
+                                    Loading tasks...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Panel -->
+        <aside class="bottom-panel">
+            <div class="panel-header">
+                <h3 id="panel-title">Args</h3>
+                <button id="panel-toggle" class="panel-toggle-btn">▲</button>
+            </div>
+            <div class="panel-content">
+                <pre id="panel-text">Select a task to view details</pre>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
